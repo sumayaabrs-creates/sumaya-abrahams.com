@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://use.typekit.net/mle8fvw.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sumaya — Sleepstate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #161616; --text: #ffffff; --muted: #bab6b6; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Barlow', sans-serif; overflow-x: hidden; }
+
+    /* ── NAV (unchanged from reference) ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; height: 56px;
+      display: flex; align-items: center; padding: 0 28px;
+      z-index: 100; border-bottom: 1px solid rgba(200,200,200,0.18);
+      background: var(--bg);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.12em; font-weight: 500; text-transform: uppercase; text-decoration: none; color: var(--text); }
+    .nav-logo-img-wrap { position: relative; width: 30px; height: 26px; flex-shrink: 0; }
+    .nav-logo-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.25s; }
+    .logo-img-default { opacity: 1; }
+    .logo-img-hover { opacity: 0; }
+    .nav-logo:hover .logo-img-default { opacity: 0; }
+    .nav-logo:hover .logo-img-hover { opacity: 1; }
+    .nav-links { position: absolute; left: 49%; transform: translateX(-50%); display: flex; gap: 40px; }
+    .nav-links a { font-size: 11px; letter-spacing: 0.18em; font-weight: 400; text-transform: uppercase; color: var(--text); text-decoration: none; opacity: 0.85; transition: opacity 0.2s; }
+    .nav-links a:hover { opacity: 1; }
+    .nav-social { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+    .nav-social a { position: relative; display: block; width: 26px; height: 26px; flex-shrink: 0; opacity: 0.75; transition: opacity 0.2s; }
+    .nav-social a:hover { opacity: 1; }
+    .nav-social a img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1; }
+    .nav-social a .svg-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 0; }
+    .nav-social a .svg-fallback svg { width: 17px; height: 17px; color: #ffffff; }
+
+    /* ── HERO BANNER IMAGE (unchanged from reference) ── */
+    .hero-banner {
+      margin-top: 56px;
+      width: 100%;
+      aspect-ratio: 16 / 5;
+      background: repeating-conic-gradient(#e8e8e8 0% 25%, #d8d8d8 0% 50%) 0 0 / 40px 40px;
+    }
+
+    /* ── HERO TEXT BLOCK (unchanged layout from reference) ── */
+    .hero-text {
+      padding: 80px 48px 80px;
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 0 48px;
+      align-items: start;
+    }
+    .hero-desc {
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.65;
+      padding-top: 20px;
+      padding-bottom: 30px;
+      color: var(--text);
+      max-width: 800px;
+      grid-column: 1;
+    }
+    .hero-year {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text);
+      padding-top: 20px;
+      white-space: nowrap;
+      text-align: right;
+      grid-column: 2;
+    }
+    .hero-meta-col { display: flex; flex-direction: column; text-align: right; }
+    .hero-meta-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      padding-top: 20px;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .hero-meta-val {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── BRIEF / RESEARCH QUESTION BAND (checkered, full-bleed — unchanged from reference) ── */
+    .brief-band {
+      position: relative;
+      margin: 0 40px;
+      padding: 70px 0 76px;
+    }
+    .brief-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .brief-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 60px;
+      padding-left: 100px;
+      padding-right: 40px;
+      align-items: start;
+    }
+    .brief-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .brief-text {
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 1.45;
+      color: var(--text);
+      max-width: 480px;
+    }
+    .brief-text strong { font-weight: 700; }
+
+    /* ── CHECKERBOARD / SOLID PLACEHOLDERS ── */
+    .ph {
+      background: repeating-conic-gradient(#ffffff 0% 25%, #f0f0f0 0% 50%) 0 0 / 30px 30px;
+      display: block;
+    }
+    .ph-solid {
+      background: #d6d6d6;
+      display: block;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .divider { margin: 0; padding: 0; }
+    .divider-line-row { display: flex; align-items: center; height: auto; }
+    .divider-thick { width: 130px; height: 3px; background: #ffffff; flex-shrink: 0; }
+    .divider-thin { flex: 1; height: 2px; background: rgba(255,255,255,0.32); }
+    .divider-label {
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--text);
+      padding-top: 8px;
+      padding-left: 0;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section { padding: 0 40px; }
+    .section-inner { padding-left: 100px; padding-right: 100px; }
+
+    /* ── GENERIC LABEL + PARAGRAPH BLOCK (Findings / Problem / Solution / User Testing / Visual Direction) ── */
+    .block { padding-top: 80px; padding-bottom: 80px; display: grid; grid-template-columns: 340px 1fr; gap: 0; }
+    .block-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .block-text { font-size: 16px; font-weight: 300; line-height: 1.6; color: var(--text); }
+    .block-text p + p { margin-top: 20px; }
+    /* Optional image that sits under a block's text column, full section width */
+    .block-image { width: 100%; aspect-ratio: 16 / 7; margin-top: 50px; }
+    .block-image-wrap { grid-column: 1 / -1; }
+
+    /* ── OUTCOME SECTION (unchanged pattern from reference) ── */
+    .outcome-body-row { padding-top: 60px; padding-bottom: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 80px; align-items: start; }
+    .outcome-right { display: flex; flex-direction: column; gap: 0; }
+    .outcome-text-main { font-size: 16px; font-weight: 300; line-height: 1.65; color: var(--text); }
+
+    .outcome-imgs { display: flex; flex-direction: column; gap: 32px; padding-bottom: 80px; }
+    .outcome-img { width: 100%; aspect-ratio: 16 / 9; }
+
+    /* ── PROJECT NAV ── */
+    .project-nav { border-top: 1px solid rgba(255,255,255,0.1); padding: 40px; display: flex; justify-content: space-between; align-items: center; }
+    .pnav-link {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--text);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .pnav-link:hover { opacity: 1; }
+
+    /* ── CONSTANT LINE-HEIGHT FOR SMALL TEXT ── */
+    .hero-year, .hero-meta-label, .hero-meta-val, .brief-label, .divider-label,
+    .block-label, .pnav-link {
+      line-height: 1.6;
+    }
+
+    /* ── SCROLLY REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV (identical to reference) ── -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-img-wrap">
+      <img class="logo-img-default" src="star-logo/star-line.png" alt="logo">
+      <img class="logo-img-hover" src="star-logo/star-fill.png" alt="logo hover">
+      <span class="logo-svg-fallback">
+      </span>
+    </div>
+    SUMAYA ABRAHAMS
+  </a>
+  <div class="nav-links">
+    <a href="design-work.html">Design Work</a>
+    <a href="the-archive.html">The Archive</a>
+    <a href="#">About</a>
+  </div>
+  <div class="nav-social">
+    <a href="#" aria-label="Instagram" target="_blank" rel="noopener">
+      <span class="svg-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg></span>
+    </a>
+    <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener">
+      <span class="svg-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
+    </a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     HERO BANNER IMAGE
+     To place your own image here, replace the src="" path below.
+     ══════════════════════════════════════════════════════════════════ -->
+<img class="hero-banner ph" src="sleepstate-images/heading-SS.png" alt="Hero banner — replace with your own image">
+
+<!-- ── HERO TEXT (same layout as reference, text replaced with PDF content) ── -->
+<br></br>
+<div class="hero-text section">
+  <p class="hero-desc">There is a lack of intrinsic playful experiences in adult lives. Urban environments are often designed for navigation and productivity, leaving little room for imagination or spontaneous engagement. Evanescent is an interactive digital experience that invites audiences to re-experience their commuting routine.</p>
+  <div>
+    <p class="hero-year">[ 2026 ]</p>
+  </div>
+  <div class="hero-meta-col">
+    <p class="hero-meta-label">Roles</p>
+    <p class="hero-meta-val">UX/UI Design<br>Wayfinding<br>Spatial Design</p>
+  </div>
+  <div class="hero-meta-col">
+    <p class="hero-meta-label">Client</p>
+    <p class="hero-meta-val">Academic<br>Group Project</p>
+  </div>
+</div>
+<br></br>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     BRIEF / RESEARCH QUESTION BAND
+     Background image: replace src="" below with your own image.
+     Note: in the source PDF these two columns only contain their
+     labels ("brief" / "Research question") with no body copy — left
+     as-is here to match the PDF exactly. Add text inside the empty
+     <p class="brief-text"></p> tags if you'd like to fill them in.
+     ══════════════════════════════════════════════════════════════════ -->
+<div class="brief-band">
+  <img class="brief-bg ph" src="sleepstate-images/breif-and-RQ.png" alt="Brief background — replace with your own image">
+  <div class="brief-inner">
+    <div class="brief-col">
+      <p class="brief-label">Brief</p>
+      <p class="brief-text">The brief for this project was to Investigate and produce a creative project that explores a context, subject, and medium within the field of media design.</p>
+    </div>
+    <div class="brief-col">
+      <p class="brief-label">Research question</p>
+      <p class="brief-text">“How can an interactive experiences when applied with  data humanism be used to understand the impact of sleep and spark self reflection?”</p>
+    </div>
+  </div>
+</div>
+<br></br>
+
+<!-- ══════════ APPROACH DIVIDER ══════════ -->
+<div class="divider section" style="margin-top:64px;">
+  <div class="divider-line-row">
+    <div class="divider-thick"></div>
+    <div class="divider-thin"></div>
+  </div>
+  <p class="divider-label">Approach</p>
+</div>
+
+<!-- FINDINGS -->
+<div class="block section section-inner reveal">
+  <div></div>
+  <div>
+    <p class="block-label">Findings</p>
+    <div class="block-text">
+      <p>Research played a major role in shaping the foundations. Investigation into the effects of poor-quality sleep revealed how strongly sleep impacts focus, mood, productivity as well as overall wellbeing, particularly for teenagers and young adults aged 15–25 balancing study, work, and early mornings.</p>
+    </div>
+    <!-- Findings image — replace src="" below with your own image -->
+    <img class="block-image ph-solid" src="sleepstate-images/research.png" alt="Findings image — replace with your own">
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<div class="block section section-inner reveal">
+  <div></div>
+  <div>
+    <p class="block-label">Problem</p>
+    <div class="block-text">
+      <p>Although poor-quality sleep impacts focus, mood, productivity, and overall wellbeing. Many young adults struggle to understand their sleep patterns as existing sleep data lacks meaningful and engaging visual communication.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SOLUTION -->
+<div class="block section section-inner reveal" style="padding-top:0;">
+  <div></div>
+  <div>
+    <p class="block-label">Solution</p>
+    <div class="block-text">
+      <p>My approach to dealing with this was to create data visualisation application that is heavily rooted in creating a connection between there sleep patterns an quality and turning into unique visuals to track and follow.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PROCESSES DIVIDER ══════════ -->
+<div class="divider section">
+  <div class="divider-line-row">
+    <div class="divider-thick"></div>
+    <div class="divider-thin"></div>
+  </div>
+  <p class="divider-label">Processes</p>
+</div>
+
+<!-- USER TESTING -->
+<div class="block section section-inner reveal">
+  <div></div>
+  <div>
+    <p class="block-label">User testing</p>
+    <div class="block-text">
+      <p>User testing and wire-framing helped gauge the tangibility, usability, and comprehensiveness of the concept. Early wireframes helped map out the user journey, layout, and flow interactions of the platform before moving into final visual designs. Feedback from participants helped refine how the data displayed was legible and could be easily and interpreted.</p>
+    </div>
+    <!-- User testing image — replace src="" below with your own image -->
+    <img class="block-image ph-solid" src="sleepstate-images/user-testing.png" alt="User testing image — replace with your own">
+  </div>
+</div>
+
+<!-- VISUAL DIRECTION -->
+<div class="block section section-inner reveal">
+  <div></div>
+  <div>
+    <p class="block-label">Visual direction</p>
+    <div class="block-text">
+      <p>Illustration and visual storytelling played a core roll to make the experience feel approachable and engaging. Using black and white visuals as the main branding, colour gradients for the personal data and illustrations of more gender neutral forms creating a more calming digital visual experiences.</p>
+    </div>
+    <!-- Visual direction image — replace src="" below with your own image -->
+    <img class="block-image ph-solid" src="sleepstate-images/visuials.png" alt="Visual direction image — replace with your own">
+  </div>
+</div>
+
+<!-- ══════════ OUTCOME DIVIDER ══════════ -->
+<div class="divider section">
+  <div class="divider-line-row">
+    <div class="divider-thick"></div>
+    <div class="divider-thin"></div>
+  </div>
+  <p class="divider-label">Outcome</p>
+</div>
+
+<!-- OUTCOME TEXT -->
+<div class="outcome-body-row section section-inner reveal">
+  <div class="outcome-left"></div>
+  <div class="outcome-right">
+    <p class="outcome-text-main">The final outcome was a sleek and visually cohesive platform centred around data visualisation to create personalised sleep rings. The interface allows the data to be the focal point, while colour gradients communicate the quality and duration of sleep in an engaging and easy to understand way.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     OUTCOME IMAGES — full-width, stacked.
+     To place your own images, replace each src="" path below.
+     ══════════════════════════════════════════════════════════════════ -->
+<div class="section section-inner">
+  <div class="outcome-imgs">
+    <img src="sleepstate-images/outcome-1.png" alt="Outcome image 1 — replace with your own" class="outcome-img ph-solid">
+    <img src="sleepstate-images/outcome-2.png" alt="Outcome image 2 — replace with your own" class="outcome-img ph-solid">
+    <img src="sleepstate-images/outcome-3.png" alt="Outcome image 3 — replace with your own" class="outcome-img ph-solid">
+    <img src="sleepstate-images/outcome-4.png" alt="Outcome image 4 — replace with your own" class="outcome-img ph-solid">
+  </div>
+</div>
+
+<!-- ── PROJECT NAV ── -->
+<div class="project-nav">
+  <a href="evanescent-cs.html" class="pnav-link">← Previous project</a>
+  <a href="tukutuku-cs.html" class="pnav-link">Next project →</a>
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
