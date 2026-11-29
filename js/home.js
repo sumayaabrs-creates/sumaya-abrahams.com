@@ -69,7 +69,7 @@
  var SCREEN_IMG=new Image();SCREEN_IMG.onload=function(){SCREEN_IMG.ok=true};SCREEN_IMG.src=PONDER_SCREEN_IMG;
  CASE.scr=[-0.2,4.5,67.9]; // centre x, centre y, radius of the black circle (in texture pixels)
  CASE.img.src='assets/ponder-front.png';
- var cubes=[],drag=null,hov=null,P={x:0,y:0},PAL=[[240,90,80],[70,130,230],[245,190,50],[90,180,120],[160,100,220],[240,130,180],[40,40,40]],KY=.7,KC=.86,KZ=.78,LX=.55,LY=.42;
+ var cubes=[],drag=null,hov=null,initialPlacement=true,P={x:0,y:0},PAL=[[240,90,80],[70,130,230],[245,190,50],[90,180,120],[160,100,220],[240,130,180],[40,40,40]],KY=.7,KC=.86,KZ=.78,LX=.55,LY=.42;
   // the wooden weaving panel: light = wood, dark = black wood, with coloured yarn woven through square holes
  var PANEL_TITLE='Tukutuku'; // EDIT: heading shown when you hover the panel
  var PANEL={w:480,ok:false,top:[],layers:[[],[]],mask:null},OC2=document.createElement('canvas');
@@ -223,7 +223,8 @@ function shadow(c){if(c.kind==='panel')return;
  function size(){var prevW=W,prevH=H;dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;layout();
   root.setProperty('--s',(LAY.u*2)+'px');root.setProperty('--fs',(LAY.u*2*.7)+'px');[mc,cv].forEach(function(c){c.width=W*dpr;c.height=H*dpr});matDk=-1;measureText();
   if(!cubes.length){cubes.push(newCase(W*.84,H*.34));cubes.push(newPanel(W*.5,H*.8));cubes.push(newEyes(W*.27,H*.3));cubes.push(newHead(W*.78,H*.62));[[.14,.72,0]].forEach(function(p){spawn(W*p[0],H*p[1],0);cubes[cubes.length-1].col=PAL[Math.floor(Math.random()*PAL.length)]})}
-  else{var scale=objectScale();cubes.forEach(function(c){resizeObject(c,scale);if(prevW&&prevH){c.x*=W/prevW;c.y*=H/prevH}})}}
+  else{var scale=objectScale();cubes.forEach(function(c){resizeObject(c,scale);if(prevW&&prevH){c.x*=W/prevW;c.y*=H/prevH}})}
+  if(initialPlacement)cubes.forEach(avoidText)}
  addEventListener('resize',size);addEventListener('load',size);if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',size);(document.fonts&&document.fonts.ready||Promise.resolve()).then(size);size();
  var glyphs,textObstacles=[];
  function measureText(){glyphs=[];var tagEl=document.getElementById('tag'),cs=getComputedStyle(nameEl),nf=cs.fontWeight+' '+cs.fontSize+' Poppins,sans-serif';
@@ -261,14 +262,14 @@ function shadow(c){if(c.kind==='panel')return;
   ripple.addEventListener('animationend',function(){SBA.go(href)},{once:true});
   document.body.classList.add('project-opening');document.body.appendChild(ripple)}
  addEventListener('pointerdown',function(e){if(document.body.classList.contains('menu-open')||document.body.classList.contains('project-opening'))return;P.x=e.clientX;P.y=e.clientY;if(e.clientY<56||(e.target.closest&&e.target.closest('button,a')))return;
-  var c=front(P.x,P.y);if(c){hideHint();drag=c;hov=c;downPoint={x:P.x,y:P.y};c.gx=P.x-c.x;c.gy=P.y-c.y;c.vz=0;document.body.style.cursor='grabbing'}});
+  var c=front(P.x,P.y);if(c){initialPlacement=false;hideHint();drag=c;hov=c;downPoint={x:P.x,y:P.y};c.gx=P.x-c.x;c.gy=P.y-c.y;c.vz=0;document.body.style.cursor='grabbing'}});
  addEventListener('pointermove',function(e){if(document.body.classList.contains('menu-open')||document.body.classList.contains('project-opening'))return;P.x=e.clientX;P.y=e.clientY;if(!drag){var c=e.clientY>56?front(P.x,P.y):null;hov=c;document.body.style.cursor=c?(projectHref(c)?'pointer':'grab'):''}});
  document.documentElement.addEventListener('mouseleave',function(){hov=null});
  function up(e){var c=drag,click=!!(c&&downPoint&&e&&e.type!=='pointercancel'&&Math.hypot(e.clientX-downPoint.x,e.clientY-downPoint.y)<8),href=click?projectHref(c):null,origin=downPoint;
   if(drag)document.body.style.cursor='';drag=null;downPoint=null;if(e&&e.pointerType==='touch')hov=null;if(href&&origin)openProject(href,origin.x,origin.y)}
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
  // tapping the dot drops another cube onto the mat
- dotEl.addEventListener('pointerdown',function(e){e.stopPropagation();hideHint();spawn(W*(.15+Math.random()*.7),H*(.55+Math.random()*.35),170);
+ dotEl.addEventListener('pointerdown',function(e){e.stopPropagation();initialPlacement=false;hideHint();spawn(W*(.15+Math.random()*.7),H*(.55+Math.random()*.35),170);
   dotEl.classList.add('go');setTimeout(function(){dotEl.classList.remove('go')},300)});
  function frame(){
   var dk=Math.max(0,Math.min(1,1-(cur.bg[0]-18)/205));if(Math.abs(dk-matDk)>.01){drawMat(dk);matDk=dk}
@@ -282,7 +283,6 @@ function shadow(c){if(c.kind==='panel')return;
    if(d<mn&&d>.01&&Math.abs(a.lz-b.lz)<Math.min(a.s,b.s)*.8){var p=(mn-d),ux=dx/d,uy=dy/d;
     if(a===drag){b.x+=ux*p;b.y+=uy*p;b.vx+=ux*p*.3;b.vy+=uy*p*.3}else if(b===drag){a.x-=ux*p;a.y-=uy*p;a.vx-=ux*p*.3;a.vy-=uy*p*.3}
     else{a.x-=ux*p/2;a.y-=uy*p/2;b.x+=ux*p/2;b.y+=uy*p/2;a.vx-=ux*p*.1;a.vy-=uy*p*.1;b.vx+=ux*p*.1;b.vy+=uy*p*.1}}}
-  cubes.forEach(avoidText);
   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
   var act=drag||hov;cubes.forEach(function(c){if(c.kind==='panel'||c.kind==='eyes'||c.kind==='head')c.pa+=(SBA.ti-c.pa)*.14;c.oa+=(1-c.oa)*.2;cx.globalAlpha=c.oa;shadow(c)});cx.globalAlpha=1;
   cubes.slice().sort(function(a,b){return(a===drag)-(b===drag)||(a.y-b.y)}).forEach(function(c){cx.globalAlpha=c.oa;(c.kind==='case'?drawCase(c):c.kind==='panel'?drawPanel(c):c.kind==='eyes'?drawEyes(c):c.kind==='head'?drawHead(c):drawCube(c));cx.globalAlpha=1});
@@ -295,3 +295,4 @@ function shadow(c){if(c.kind==='panel')return;
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
 })();
+
