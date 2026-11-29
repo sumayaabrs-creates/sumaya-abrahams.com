@@ -1,3 +1,4 @@
+/* NOT IN USE: work.html no longer loads this file, because project rows now open on click only. */
 /* WORK PAGE ONLY: opens/closes project rows (one at a time).
    Desktop (mouse): hover opens, moving off closes.
    Phone/touch: first tap shows the overview, second tap opens it fully. */

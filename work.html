@@ -9,18 +9,19 @@
 </head>
 <body class="">
 <nav>
- <div class="left"></div><button class="eye" id="eye" aria-label="Toggle light and dark mode"><svg class="open" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="shut" viewBox="0 0 24 24"><path d="M3 10c2.4 3.6 5.4 5.4 9 5.4s6.6-1.8 9-5.4M6 13.6l-1.8 2.6M12 15.4v3M18 13.6l1.8 2.6"/></svg></button>
+ <!-- STAR LOGO (top left square): logo-lightmode.png shows in light mode, logo-darkmode.png in dark mode. Swap the files in assets/ to change it; its size is set at .nav-logo in css/style.css. -->
+ <div class="left"><img class="nav-logo nav-logo-light" src="assets/logo-lightmode.png" alt="Sumaya Abrahams star logo"><img class="nav-logo nav-logo-dark" src="assets/logo-darkmode.png" alt=""></div><button class="eye" id="eye" aria-label="Toggle light and dark mode"><svg class="open" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="shut" viewBox="0 0 24 24"><path d="M3 10c2.4 3.6 5.4 5.4 9 5.4s6.6-1.8 9-5.4M6 13.6l-1.8 2.6M12 15.4v3M18 13.6l1.8 2.6"/></svg></button>
  <ul><li><a href="index.html" data-nav>Home</a></li><li><a class="on" href="work.html" data-nav>Work</a></li><li><a href="about.html" data-nav>About me</a></li></ul>
  <button class="pill designer"><i></i>Designer</button>
  <div class="icons">
-  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
-  <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 6l10 8 10-8"/></svg>
-  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 7.5v.5M12 17v-6M12 13a3 3 0 0 1 6 0v4"/></svg>
+  <a class="social-link" href="https://www.instagram.com/sumayaa.design/" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
+  <a class="social-link" href="mailto:sumayaabrs.creates@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 6l10 8 10-8"/></svg></a>
+  <a class="social-link" href="https://www.linkedin.com/in/sumaya-abrahams-164385318/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 7.5v.5M12 17v-6M12 13a3 3 0 0 1 6 0v4"/></svg></a>
  </div>
 <button class="burger" id="burger" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M6 7.5h12M6 12h12M6 16.5h12"/></svg></button>
 </nav>
 <main class="work">
- <div class="w-head"><span>All projects</span><span class="count">(4)</span></div>
+ <div class="w-head"><span>All projects</span><span class="count">(3)</span></div>
  <!-- ============================================================
       HOW TO EDIT THE WORK PAGE
       Each project is one <section class="proj"> below. For each one you can change:
@@ -29,12 +30,15 @@
         - the short sentence (inside <p class="p-desc">)
         - the tags   (see "ADD MORE TAGS" in each project)
         - the case study image (see "ADD YOUR IMAGE HERE" in each project)
+      Clicking anywhere on a row opens that project: change the page it opens in href="..." on <a class="p-head">.
+      Rows no longer expand, so the sentence, tags and image are switched off by the word "hidden" on
+      <div class="p-body">. Your text is kept there in case you want to use it again.
       To add a whole new project: copy one full <section> ... </section> block, paste it under the last one,
-      give it a new id, and change the text. Also change the (4) at the top to the new total.
+      give it a new id, and change the text. Also change the project count at the top to the new total.
       ============================================================ -->
   <section class="proj" id="ponder">
-   <div class="p-head"><a class="p-title" href="ponder.html" data-nav>Ponder</a><span class="p-year">2026</span><button class="plus p-toggle" aria-label="Show Ponder overview" aria-expanded="false" aria-controls="p-ponder"></button></div>
-   <div class="p-body" id="p-ponder"><div class="p-inner"><div class="p-grid">
+   <a class="p-head" href="ponder.html" data-nav><span class="p-title">Ponder</span><span class="p-year">2026</span><span class="plus" aria-hidden="true"></span></a>
+   <div class="p-body" id="p-ponder" hidden><div class="p-inner"><div class="p-grid">
     <a class="p-text p-project-link" href="ponder.html" data-nav><p class="p-desc">Making eye-tracking research readable for people who aren’t specialists.</p><div class="p-tags">
      <!-- ADD MORE TAGS: each tag is one <span>Tag name</span>. To add another tag, copy one <span>...</span> line and paste it next to the others inside this div. To remove one, delete its <span> line. Tags show in capitals automatically. -->
      <span>Research</span><span>UX</span></div></a>
@@ -51,8 +55,8 @@
    </div></div></div>
   </section>
   <section class="proj" id="tukutuku">
-   <div class="p-head"><a class="p-title" href="tukutuku.html" data-nav>Tukutuku</a><span class="p-year">2026</span><button class="plus p-toggle" aria-label="Show Tukutuku overview" aria-expanded="false" aria-controls="p-tukutuku"></button></div>
-   <div class="p-body" id="p-tukutuku"><div class="p-inner"><div class="p-grid">
+   <a class="p-head" href="tukutuku.html" data-nav><span class="p-title">Tukutuku</span><span class="p-year">2026</span><span class="plus" aria-hidden="true"></span></a>
+   <div class="p-body" id="p-tukutuku" hidden><div class="p-inner"><div class="p-grid">
     <a class="p-text p-project-link" href="tukutuku.html" data-nav><p class="p-desc">Short sentence about this project.</p><div class="p-tags">
      <!-- ADD MORE TAGS: each tag is one <span>Tag name</span>. To add another tag, copy one <span>...</span> line and paste it next to the others inside this div. To remove one, delete its <span> line. Tags show in capitals automatically. -->
      <span>Tag</span><span>Tag</span></div></a>
@@ -69,8 +73,8 @@
    </div></div></div>
   </section>
   <section class="proj" id="evanescent">
-   <div class="p-head"><a class="p-title" href="evanescent.html" data-nav>Evanescent</a><span class="p-year">2026</span><button class="plus p-toggle" aria-label="Show Evanescent overview" aria-expanded="false" aria-controls="p-evanescent"></button></div>
-   <div class="p-body" id="p-evanescent"><div class="p-inner"><div class="p-grid">
+   <a class="p-head" href="evanescent.html" data-nav><span class="p-title">Evanescent</span><span class="p-year">2026</span><span class="plus" aria-hidden="true"></span></a>
+   <div class="p-body" id="p-evanescent" hidden><div class="p-inner"><div class="p-grid">
     <a class="p-text p-project-link" href="evanescent.html" data-nav><p class="p-desc">Short sentence about this project.</p><div class="p-tags">
      <!-- ADD MORE TAGS: each tag is one <span>Tag name</span>. To add another tag, copy one <span>...</span> line and paste it next to the others inside this div. To remove one, delete its <span> line. Tags show in capitals automatically. -->
      <span>Tag</span><span>Tag</span></div></a>
@@ -86,37 +90,18 @@
     </a>
    </div></div></div>
   </section>
-  <section class="proj" id="sleepstate">
-   <div class="p-head"><a class="p-title" href="sleepstate.html" data-nav>Sleepstate</a><span class="p-year">2024</span><button class="plus p-toggle" aria-label="Show Sleepstate overview" aria-expanded="false" aria-controls="p-sleepstate"></button></div>
-   <div class="p-body" id="p-sleepstate"><div class="p-inner"><div class="p-grid">
-    <a class="p-text p-project-link" href="sleepstate.html" data-nav><p class="p-desc">Short sentence about this project.</p><div class="p-tags">
-     <!-- ADD MORE TAGS: each tag is one <span>Tag name</span>. To add another tag, copy one <span>...</span> line and paste it next to the others inside this div. To remove one, delete its <span> line. Tags show in capitals automatically. -->
-     <span>Tag</span><span>Tag</span></div></a>
-    <a class="media" href="sleepstate.html" data-nav aria-label="Open Sleepstate case study">
-     <!-- ============================================================
-          ADD YOUR IMAGE HERE (case study image for Sleepstate)
-          1. Put your image file in the "assets" folder, e.g. assets/sleepstate.jpg
-          2. Paste this line just under this comment (the image then replaces the grey checkerboard):
-             <img src="assets/sleepstate.jpg" alt="Sleepstate case study">
-          On a full-size screen the image sits to the right of the text; when the screen shrinks it moves above the text. Best size: about 1600 x 900 px (16:9); it crops to fit smaller screens.
-          You can also use a video: <video src="assets/sleepstate.mp4" autoplay muted loop playsinline></video>
-          ============================================================ -->
-    </a>
-   </div></div></div>
-  </section>
 </main>
 <div class="work-end">
- <button class="pill chat"><i></i>Lets chat!</button>
+ <a class="pill chat" href="mailto:sumayaabrs.creates@gmail.com"><i></i>Lets chat!</a>
 </div>
 <footer class="site-foot"><span>© 2026 &nbsp;·&nbsp; Sumaya Abrahams &nbsp;·&nbsp; Auckland, NZ</span></footer>
 <aside class="menu" id="menu" aria-hidden="true">
  <div class="mtop"><button class="mback" id="mclose" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button class="pill mdesigner"><i></i>Designer</button></div>
  <div class="mspace"></div>
  <div class="mcontact"><div class="mrule"></div><p class="mlabel">GET IN TOUCH!</p>
-  <a class="mrow" href="#">Instagram</a><a class="mrow" href="#">Email</a><a class="mrow" href="#">Linkedin</a></div>
+  <a class="mrow" href="https://www.instagram.com/sumayaa.design/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="mrow" href="mailto:sumayaabrs.creates@gmail.com">Email</a><a class="mrow" href="https://www.linkedin.com/in/sumaya-abrahams-164385318/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
  <footer class="mfoot">© 2026 &nbsp;·&nbsp; Sumaya Abrahams &nbsp;·&nbsp; Auckland, NZ</footer>
 </aside>
 <script src="js/shared.js"></script>
-<script src="js/work.js"></script>
 </body>
 </html>

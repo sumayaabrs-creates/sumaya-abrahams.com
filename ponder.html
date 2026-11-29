@@ -4,72 +4,222 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ponder — Sumaya Abrahams</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <nav>
- <div class="left"></div><button class="eye" id="eye" aria-label="Toggle light and dark mode"><svg class="open" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="shut" viewBox="0 0 24 24"><path d="M3 10c2.4 3.6 5.4 5.4 9 5.4s6.6-1.8 9-5.4M6 13.6l-1.8 2.6M12 15.4v3M18 13.6l1.8 2.6"/></svg></button>
+ <!-- STAR LOGO (top left square): logo-lightmode.png shows in light mode, logo-darkmode.png in dark mode. Swap the files in assets/ to change it; its size is set at .nav-logo in css/style.css. -->
+ <div class="left"><img class="nav-logo nav-logo-light" src="assets/logo-lightmode.png" alt="Sumaya Abrahams star logo"><img class="nav-logo nav-logo-dark" src="assets/logo-darkmode.png" alt=""></div><button class="eye" id="eye" aria-label="Toggle light and dark mode"><svg class="open" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="shut" viewBox="0 0 24 24"><path d="M3 10c2.4 3.6 5.4 5.4 9 5.4s6.6-1.8 9-5.4M6 13.6l-1.8 2.6M12 15.4v3M18 13.6l1.8 2.6"/></svg></button>
  <ul><li><a href="index.html" data-nav>Home</a></li><li><a class="on" href="work.html" data-nav>Work</a></li><li><a href="about.html" data-nav>About me</a></li></ul>
  <button class="pill designer"><i></i>Designer</button><div class="icons">
-  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
-  <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 6l10 8 10-8"/></svg>
-  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 7.5v.5M12 17v-6M12 13a3 3 0 0 1 6 0v4"/></svg>
+  <a class="social-link" href="https://www.instagram.com/sumayaa.design/" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
+  <a class="social-link" href="mailto:sumayaabrs.creates@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 6l10 8 10-8"/></svg></a>
+  <a class="social-link" href="https://www.linkedin.com/in/sumaya-abrahams-164385318/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 7.5v.5M12 17v-6M12 13a3 3 0 0 1 6 0v4"/></svg></a>
  </div><button class="burger" id="burger" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M6 7.5h12M6 12h12M6 16.5h12"/></svg></button>
 </nav>
 <main class="work evanescent-page" id="top">
- <article class="ev-case">
-  <header class="ev-title-row ev-reveal"><h1 class="ev-title">Ponder</h1></header>
-  <div class="ev-overview-row ev-reveal">
-   <dl class="ev-details">
-    <div class="ev-meta-pills">
-     <div><dt>Year</dt><dd>2026</dd></div>
-     <div class="ev-type-details ev-type-static"><span>Type</span><span class="ev-type-rule"></span><span>Add project type</span></div>
-    </div>
-    <div class="ev-meta-list"><div><dt>Tools</dt><dd>Add project tools</dd></div><div><dt>Role</dt><dd>Add your role</dd></div></div>
+ <!-- ============================================================
+      HOW TO EDIT THE PONDER PAGE
+      The page follows ponder-casestudy-content.pdf (1728px wide). Each block below is one piece of text or one image.
+        - Text:   change the words between the tags. <strong> makes words bolder.
+        - Images: change the file name in src="assets/ponder/..." and describe the picture in alt="...".
+        - Position (numbers are PDF pixels; they scale with the screen and are ignored on phones):
+            --t = space above the block, --x = distance from the left edge, --w = width (in each block's style="...")
+      Sizes and fonts for this page are in css/style.css under "Ponder case-study layout".
+      ============================================================ -->
+ <article class="ponder-case">
+  <header class="pd-title ev-reveal"><h1>Ponder</h1></header>
+  <div class="pd-overview ev-reveal">
+   <dl class="pd-details">
+    <div class="pd-fact"><dt class="pd-pill">Year<span class="pd-rule"></span></dt><dd class="pd-pill-value">2026</dd></div>
+    <div class="pd-fact"><dt class="pd-pill">Type<span class="pd-rule"></span></dt><dd class="pd-pill-value">Solo - Academic</dd></div>
+    <div class="pd-list"><dt class="pd-pill">Tools</dt><dd>Figma<br>Procreate<br>HTML | CSS | JS<br>Adobe Software</dd></div>
+    <div class="pd-list"><dt class="pd-pill">Role</dt><dd>Product Design<br>UX | UI Development<br>Illustrator<br>Animator<br>Researcher</dd></div>
    </dl>
-   <section class="ev-overview"><h2>Overview</h2><p>Ponder explores how eye-tracking research can be made easier to understand for a broader audience.</p></section>
+   <section class="pd-intro">
+    <h2>Overview</h2>
+    <p>With photos and videos scattered across platforms, it can be difficult to revisit or find the moments that matter, adding to our fear of forgetting them. Ponder transforms and visualises personal memories into stones and water lilies within a minimalist digital zen garden, creating a calm visual space to organise, filter, preserve and reconnect with memories we hold close.</p>
+   </section>
   </div>
-  <div class="ev-gallery ev-reveal">
-   <figure class="ev-media"><img src="assets/ponder-front.png" alt="Ponder project front visual"></figure>
-   <figure class="ev-media"><img src="assets/ponder-hole.png" alt="Ponder project detail"></figure>
+
+  <!-- ============ HERO IMAGES ============ -->
+  <figure class="pd pd-img pd-crop ev-reveal" style="--t:65;--x:0;--w:1596;--ar:1596/896;--iw:118.11%;--ix:-6.33%;--iy:-7.92%"><img src="assets/ponder/ponder-hero-1.jpg" alt="Ponder memory form on a phone, linked to a KiteKite Hike memory stone"></figure>
+  <div class="pd pd-row ev-reveal" style="--t:26;--x:0;--w:1596;--cols:784fr 783fr;--gap:29">
+   <figure class="pd-img pd-cover" style="--ar:784/438"><img src="assets/ponder/ponder-hero-2.jpg" alt="Ponder memory garden on a phone, surrounded by stones and water lilies"></figure>
+   <figure class="pd-img pd-cover" style="--ar:783/437.4"><img src="assets/ponder/ponder-hero-3.jpg" alt="Ponder water lily and stone memory keychains"></figure>
   </div>
-  <section class="ev-section ev-reveal ev-problem">
-   <h2>Problem</h2><div class="ev-section-content">
-    <h3>Brief</h3><p>Describe the project context and the specific problem you set out to solve.</p>
-    <h3>Problem Statement</h3><p>Add the problem statement for the project.</p>
-    <h3>Research Question</h3><p class="ev-research-question">Add the research question that guided the project.</p>
-    <figure class="ev-media ev-problem-media"><!-- Add a problem-research image or video here. --></figure>
-   </div>
-  </section>
-  <section class="ev-section ev-reveal">
-   <h2>Approach</h2><div class="ev-section-content">
-    <h3>Findings</h3><p>Add the key findings from research or discovery.</p>
-    <p>Add the design approach and key decisions.</p>
-    <figure class="ev-media ev-approach-media"><!-- Add an image or video showing the approach here. --></figure>
-   </div>
-  </section>
-  <section class="ev-section ev-reveal">
-   <h2>Process</h2><div class="ev-section-content">
-    <p>Describe the research, key design decisions, and how the work developed.</p>
-    <p>Add further process details, iterations, or design exploration.</p>
-    <figure class="ev-media ev-process-media"><!-- Add a process image or video here. --></figure>
-   </div>
-  </section>
-  <section class="ev-section ev-outcome ev-reveal">
-   <h2>Outcome</h2><figure class="ev-media ev-outcome-media"><!-- Add the final project image or video here. --></figure>
-   <p class="ev-outcome-copy">Add the final outcome and any impact or learnings you can share.</p>
-  </section>
-  <div class="ev-page-links ev-reveal">
+
+  <!-- ============ PROBLEM ============ -->
+  <h2 class="pd pd-h ev-reveal" style="--t:60;--x:6;--w:1590;--g:39">Problem</h2>
+  <h3 class="pd pd-label ev-reveal" style="--t:38;--x:641">Research Question</h3>
+  <div class="pd pd-text pd-quote ev-reveal" style="--t:17;--x:641;--w:946">
+   <p>How can an interactive app visualise a person’s digital memories and connect them to a physical product to facilitate preservation, longevity and reconnection?</p>
+  </div>
+  <h3 class="pd pd-label ev-reveal" style="--t:48;--x:641">Problem Statement</h3>
+  <div class="pd pd-text pd-quote ev-reveal" style="--t:17;--x:641;--w:946">
+   <p>“Young adults’ ways of collecting and storing memories digitally, whether through gallery folders, social media or other platforms, can feel scattered and disconnected. Over time, this can create a growing fear of forgetting the moments and memories that matter.”</p>
+  </div>
+
+  <!-- ============ APPROACH ============ -->
+  <h2 class="pd pd-h ev-reveal" style="--t:48;--x:0;--w:1590;--g:13">Approach</h2>
+  <h3 class="pd pd-label ev-reveal" style="--t:34;--x:639">Struggle Area</h3>
+  <div class="pd pd-text ev-reveal" style="--t:23;--x:639;--w:957">
+   <p>Initially, I thought the issue was people feeling overwhelmed by the volume of memories they collect. But the research and surveys I conducted brought to light a deeper issue: our fear of forgetting the moments, people and experiences we hold close.</p>
+  </div>
+  <figure class="pd pd-img pd-dark-art ev-reveal" style="--t:67;--x:0;--w:1590"><img src="assets/ponder/goal.png" alt="Goal and purpose: memories, moments and thoughts from photos, videos, notes, messages and voice recordings brought into a single memory"></figure>
+  <div class="pd pd-text ev-reveal" style="--t:63;--x:638;--w:957">
+   <p>This led me to my overall goal: how can I translate all these memories, thoughts and moments and put them into one place?</p>
+  </div>
+
+  <!-- ============ PROCESS ============ -->
+  <h2 class="pd pd-h ev-reveal" style="--t:97;--x:0;--w:1586;--g:29">Process</h2>
+  <div class="pd pd-text ev-reveal" style="--t:51;--x:611;--w:981">
+   <p>I first looked into who this project outcome would be for. I wanted to target a range of demographics, as I felt the outcome could be a good tool for a range of people to use.</p>
+  </div>
+  <div class="pd pd-text ev-reveal" style="--t:36;--x:611;--w:981">
+   <p>But I found that <strong>young adult women aged 19 - 26</strong>, going through a busy stage of life, fitted the best. This demographic tended to capture a lot of their life and want to preserve it, whether through photos, videos, journaling, social media posts or blogs.</p>
+  </div>
+  <div class="pd pd-text ev-reveal" style="--t:99;--x:611;--w:981">
+   <p>With that in mind, I started brainstorming possible outcomes for the project and landed on a <strong>data visualisation app/site that would house all your memories</strong>, moments and thoughts, along with tools to help you easily navigate to the memories you want to look back on.</p>
+   <p>As memories are a physical and visual experience, I wanted to develop a <strong>product</strong> to go alongside the app/site.</p>
+  </div>
+
+  <!-- ============ PROCESS: RESEARCH ============ -->
+  <h3 class="pd pd-sub ev-reveal" style="--t:83;--x:0;--w:1586;--g:27">Research</h3>
+  <div class="pd pd-text ev-reveal" style="--t:33;--x:611;--w:981">
+   <p>I needed to establish what memories I wanted users to preserve, as there is a range of different systems and types of memories.</p>
+  </div>
+  <figure class="pd pd-img pd-crop ev-reveal" style="--t:43;--x:0;--w:1586;--ar:1586/737;--iw:105.44%;--ix:-4%;--iy:-11.48%"><img src="assets/ponder/memory-typeandsystem.jpg" alt="Memory types: episodic, autobiographical and emotional, with positive, negative and reflective emotions"></figure>
+  <div class="pd pd-text ev-reveal" style="--t:43;--x:611;--w:981">
+   <p>In the end, I went with <strong>Episodic</strong>, <strong>Autobiographical</strong> and <strong>Emotion-based</strong> memories, as they were all interconnected and are the building blocks of our identity.</p>
+  </div>
+
+  <!-- ============ PROCESS: PAPER PROTOTYPE ============ -->
+  <h3 class="pd pd-sub ev-reveal" style="--t:83;--x:0;--w:1586;--g:28">Paper Prototype</h3>
+  <figure class="pd pd-img ev-reveal" style="--t:48;--x:611;--w:975"><img src="assets/ponder/paperprototype.png" alt="Hand-drawn paper prototype screens for the Ponder app"></figure>
+  <div class="pd pd-text ev-reveal" style="--t:58;--x:613;--w:979">
+   <p>Going back to the basics of user testing, I created a paper prototype for participants to go through to work towards a wireframe.</p>
+   <p>Most participants found the navigation clear and easy to follow, but some buttons needed clearer labels and more recognisable icons. They also suggested an introductory walkthrough. Feedback on adding voice messages and note capsules was mixed, so I put a pin in it, and it could be considered for a future version.</p>
+  </div>
+
+  <!-- ============ PROCESS: VISUAL DIRECTION ============ -->
+  <h3 class="pd pd-sub ev-reveal" style="--t:81;--x:0;--w:1586;--g:16">Visual Direction</h3>
+  <div class="pd pd-text ev-reveal" style="--t:35;--x:613;--w:979">
+   <p>Before I could go further with prototyping, I needed to establish a tone of voice and visual direction that would be based on how people would perceive the app. At first I struggled with moodboards, so I opted for <strong>stylescapes</strong>.</p>
+  </div>
+  <figure class="pd pd-img ev-reveal" style="--t:38;--x:0;--w:1589"><img src="assets/ponder/stylescape-1.jpg" alt="First stylescape, with a calm neutral palette and Zen garden imagery"></figure>
+  <figure class="pd pd-img ev-reveal" style="--t:25;--x:2;--w:1584"><img src="assets/ponder/visual-direction-board-render.png" alt="Second stylescape, with water lilies, greens and interconnected shapes"></figure>
+  <div class="pd pd-text ev-reveal" style="--t:47;--x:613;--w:979">
+   <p>I created a large range of stylescapes, and from them I felt these two could be merged and developed towards a refined look and style.</p>
+  </div>
+  <figure class="pd pd-img ev-reveal" style="--t:57;--x:613;--w:973"><img src="assets/ponder/final-moodboard.png" alt="Final moodboard of Zen gardens, water lilies, stones and data visualisations"></figure>
+  <div class="pd pd-text ev-reveal" style="--t:46;--x:613;--w:979">
+   <p>The visual direction draws from Zen gardens to create a calm, accessible space for exploring memories. Stones represent individual memories, ripples symbolise their connections over time, and water lilies reflect growth and resurfacing. Data visualisation ties everything together through interconnected shapes, forming a living digital ecosystem.</p>
+  </div>
+  <figure class="pd pd-img pd-dark-art ev-reveal" style="--t:111;--x:2;--w:1568"><img src="assets/ponder/typecolour.png" alt="Background, capsule and emotion colour palettes with the Poppins core typeface"></figure>
+  <figure class="pd pd-img pd-cover ev-reveal" style="--t:108;--x:2;--w:1568;--ar:1568/647;--pos:50% 0"><img src="assets/ponder/logo-concepts.jpg" alt="Ponder logo explorations"></figure>
+  <figure class="pd pd-img pd-dark-art ev-reveal" style="--t:35;--x:613;--w:957"><img src="assets/ponder/logo-options.png" alt="Four logo options with the chosen logo marked"></figure>
+  <div class="pd pd-text ev-reveal" style="--t:37;--x:606;--w:986">
+   <p>I wanted the logo to reflect the app’s core concept of a garden space with moments and elements interconnected. The chosen logo reflected those characteristics.</p>
+  </div>
+  <figure class="pd pd-img pd-dark-art ev-reveal" style="--t:84;--x:613;--w:957"><img src="assets/ponder/ponder-name.png" alt="Project name: Ponder"></figure>
+  <div class="pd pd-text ev-reveal" style="--t:44;--x:613;--w:979">
+   <p>The name <strong>Ponder</strong> is fitting because it indicates the app’s purpose of encouraging users to pause, revisit and reflect on their moments.</p>
+   <p>It creates a sense of thought and connection, along with linking to the stone and water lily pond aspect of the app.</p>
+  </div>
+
+  <!-- ============ PROCESS: ILLUSTRATION ============ -->
+  <h3 class="pd pd-sub ev-reveal" style="--t:102;--x:0;--w:1586;--g:23">Illustration</h3>
+  <figure class="pd pd-img ev-reveal" style="--t:35;--x:613;--w:973"><img src="assets/ponder/illustration-moodboard.png" alt="Illustration moodboard of figures, water lilies and thin linework"></figure>
+  <div class="pd pd-text ev-reveal" style="--t:45;--x:613;--w:979">
+   <p>I wanted the illustrations to support Ponder’s narrative, using thin, sketchy linework, dense black areas and minimal shading. The flat colours keep the focus on the memories, while the illustrations frame them and help tell a story.</p>
+  </div>
+  <figure class="pd pd-img ev-reveal" style="--t:65;--x:613;--w:973"><img src="assets/ponder/illustration-1.png" alt="Rough sketches for the four app introduction illustrations"></figure>
+  <figure class="pd pd-img ev-reveal" style="--t:25;--x:613;--w:973"><img src="assets/ponder/illustration-2.png" alt="Refined linework for the four app introduction illustrations"></figure>
+  <div class="pd pd-text ev-reveal" style="--t:25;--x:613;--w:979">
+   <p>Using my iPad, I illustrated the core imagery that would be used in the introduction slides for the app.</p>
+  </div>
+
+  <!-- ============ PROCESS: ANIMATION ============ -->
+  <h3 class="pd pd-sub ev-reveal" style="--t:79;--x:0;--w:1586;--g:12">Animation</h3>
+  <figure class="pd pd-img ev-reveal" style="--t:35;--x:615;--w:971"><img src="assets/ponder/animation-process.jpg" alt="Animation timeline showing the water lily frames being drawn as a flipbook"></figure>
+  <!-- To swap the video, change the file name in src. "#t=4.5" is the second it rests on before it is played. -->
+  <figure class="pd pd-img pd-video ev-reveal" style="--t:24;--x:0;--w:1586">
+   <video muted loop playsinline preload="auto" aria-label="Hand-drawn water lily animation"><source src="assets/ponder/Memory lily flower  3.mp4#t=4.5" type="video/mp4">Your browser does not support MP4 video.</video>
+   <button class="pd-play" type="button" aria-label="Play the water lily animation"><svg viewBox="0 0 86 98" aria-hidden="true"><path d="M6 6 80 49 6 92z"/></svg></button>
+  </figure>
+  <div class="pd pd-text ev-reveal" style="--t:49;--x:613;--w:979">
+   <p>As Ponder is a narrative-heavy app, I wanted to produce an animation to go alongside it for promotional content, and I illustrated each frame with thin pencil linework. Unfortunately, due to time constraints and prioritising finishing the product, I had to scrap the animation.</p>
+  </div>
+
+  <!-- ============ PROCESS: FINAL HI-FI VERSION ============ -->
+  <h3 class="pd pd-sub ev-reveal" style="--t:66;--x:0;--w:1586;--g:18">Final Hi-Fi Version</h3>
+  <div class="pd pd-row pd-hifi-a ev-reveal" style="--t:61;--x:0;--w:1586;--cols:1203fr 275fr;--gap:108">
+   <figure class="pd-img"><img src="assets/ponder/ponder-hifi-1.png" alt="Four illustrated introduction screens"></figure>
+   <figure class="pd-img"><img src="assets/ponder/ponder-hifi-2.png" alt="Empty memory garden screen"></figure>
+  </div>
+  <figure class="pd pd-img ev-reveal" style="--t:60;--x:383;--w:1203"><img src="assets/ponder/ponder-hifi-3.png" alt="Memory garden, new memory form and scatter view screens"></figure>
+  <div class="pd pd-row pd-hifi-b ev-reveal" style="--t:59;--x:53;--w:1533;--cols:907fr 597fr;--gap:29">
+   <figure class="pd-img"><img src="assets/ponder/ponder-hifi-4.png" alt="Filter, archive and search screens"></figure>
+   <figure class="pd-img"><img src="assets/ponder/ponder-hifi-5.png" alt="Profile and lock screen notification"></figure>
+  </div>
+  <div class="pd pd-text ev-reveal" style="--t:52;--x:613;--w:979">
+   <p>Moving into high-fidelity, I applied the visual style and aesthetic to the interface, bringing the Zen garden, stones and water lilies together through natural colours, rounded shapes and softer elements. The goal was to create a cohesive, calming experience while keeping the core features intuitive and easy to use.</p>
+  </div>
+
+  <!-- ============ PROCESS: PRODUCT ============ -->
+  <h3 class="pd pd-sub ev-reveal" style="--t:58;--x:0;--w:1586;--g:20">Product</h3>
+  <div class="pd pd-text ev-reveal" style="--t:81;--x:613;--w:979">
+   <p>I wanted to introduce an object that connects to the app, as it bridges the gap between digital and physical experiences. I wanted it to give memories more of a presence, allowing you to have something you can carry, see and connect with in the palm of your hand.</p>
+  </div>
+  <figure class="pd pd-img ev-reveal" style="--t:44;--x:613;--w:973"><img src="assets/ponder/apptoproduct 1.jpg" alt="Diagram linking the application to a tangible object, with connection as the core point"></figure>
+  <div class="pd pd-row ev-reveal" style="--t:76;--x:0;--w:1586;--cols:897fr 665fr;--gap:24">
+   <figure class="pd-img"><img src="assets/ponder/keychain-moodboard.png" alt="Moodboard of small, round, hand-held objects and keychains"></figure>
+   <figure class="pd-img"><img src="assets/ponder/case-sketch 1.jpg" alt="Hand-drawn stone and water lily keychain case sketches"></figure>
+  </div>
+  <div class="pd pd-text ev-reveal" style="--t:35;--x:613;--w:979">
+   <p>The style and look I was going for with the keychain was something aesthetically pleasing, small, hand-held, simplistic, round and related to the app’s visual style. I sketched a variety of cases and ended up on the stone and water lily ones, as they tie into the capsule design in the app.</p>
+  </div>
+  <p class="pd pd-note ev-reveal" style="--t:66;--x:613;--w:979">(I first attempted to make the stone case in Blender but wasn’t able to get it to look like the sketch)</p>
+  <figure class="pd pd-img ev-reveal" style="--t:18;--x:613;--w:973"><img src="assets/ponder/my-blender-attempt.jpg" alt="First attempt at the stone case, modelled in Blender"></figure>
+  <p class="pd pd-note pd-upright ev-reveal" style="--t:40;--x:620;--w:972">(I then used triverse.ai to create the model from my sketches)</p>
+  <figure class="pd pd-img ev-reveal" style="--t:22;--x:620;--w:966"><img src="assets/ponder/ai-model.jpg" alt="Front and back of the stone and water lily case models"></figure>
+  <div class="pd pd-row ev-reveal" style="--t:60;--x:0;--w:1586;--cols:594fr 966fr;--gap:26">
+   <figure class="pd-img"><img src="assets/ponder/blender-edit.jpg" alt="Stone and water lily cases being resized in Blender"></figure>
+   <figure class="pd-img"><img src="assets/ponder/blender-edit-2.jpg" alt="Hollowed-out stone and water lily cases in Blender"></figure>
+  </div>
+  <div class="pd pd-text pd-slant ev-reveal" style="--t:27;--x:620;--w:972">
+   <p>I went back to Blender to adjust the size and hollow it out, which I then sent off to get 3D printed.</p>
+  </div>
+  <figure class="pd pd-img pd-cover ev-reveal" style="--t:102;--x:44;--w:1546;--ar:1546/920;--pos:50% 62%"><img src="assets/ponder/physical-keychain-2.jpg" alt="3D-printed stone keychain with a photo on its screen"></figure>
+  <figure class="pd pd-img ev-reveal" style="--t:35;--x:40;--w:1546"><img src="assets/ponder/physical-keychain-1.jpg" alt="3D-printed water lily keychain attached to a bag"></figure>
+  <div class="pd pd-text ev-reveal" style="--t:37;--x:620;--w:972">
+   <p>In the beginning, I wanted to create the screen inside and code it using an e-ink display. But due to shipping time, I just got a display badge from Kmart and created the case frame it would fit in.</p>
+  </div>
+
+  <!-- ============ OUTCOME ============ -->
+  <h2 class="pd pd-h ev-reveal" style="--t:80;--x:2;--w:1586;--g:31">Outcome</h2>
+  <figure class="pd pd-img ev-reveal" style="--t:76;--x:148;--w:1291"><img src="assets/ponder/ponder-outcome-1.jpg" alt="Ponder logo at the centre of a connected memory garden"></figure>
+  <figure class="pd pd-img ev-reveal" style="--t:32;--x:148;--w:1291"><img src="assets/ponder/ponder-outcome-2.jpg" alt="Taking a photo on a camera, with the words: Throughout our lives, we create countless memories and moments, yet as time passes, we fear that the little things that matter most will eventually fade or be forgotten"></figure>
+  <figure class="pd pd-img ev-reveal" style="--t:28;--x:148;--w:1291"><img src="assets/ponder/ponder-outcome-3.jpg" alt="Hands holding the Ponder app, with the words: With Ponder, you have a space to plant, preserve and revisit those memories, allowing each moment to remain a part of your story for years to come"></figure>
+  <figure class="pd pd-img ev-reveal" style="--t:28;--x:148;--w:1291"><img src="assets/ponder/ponder-outcome-4.jpg" alt="Illustrated Ponder introduction screens"></figure>
+  <figure class="pd pd-img ev-reveal" style="--t:28;--x:148;--w:1291"><img src="assets/ponder/ponder-outcome-5.jpg" alt="New memory form on a phone, linked to a blank memory stone"></figure>
+  <!-- This is ponder-outcome-6.pdf: web pages cannot show a PDF as an image, and ponder-hero-1.jpg is the same picture. -->
+  <figure class="pd pd-img ev-reveal" style="--t:28;--x:148;--w:1291"><img src="assets/ponder/ponder-hero-1.jpg" alt="Completed memory form on a phone, linked to the KiteKite Hike memory stone"></figure>
+  <figure class="pd pd-img ev-reveal" style="--t:28;--x:148;--w:1291"><img src="assets/ponder/ponder-outcome-7.jpg" alt="Keychain set-up screens, from choosing a memory to transferring it"></figure>
+  <figure class="pd pd-img ev-reveal" style="--t:28;--x:148;--w:1291"><img src="assets/ponder/ponder-outcome-8.jpg" alt="Finished water lily and stone memory keychains: carry a memory around to revisit anytime"></figure>
+  <p class="pd pd-caption ev-reveal" style="--t:24;--x:148;--w:1291">(All illustrations were hand-drawn on an iPad; AI was used for 3D Model.)</p>
+  <div class="ev-page-links pd-links ev-reveal">
    <a class="ev-pill" href="#top">Back to top</a>
-   <a class="ev-pill ev-next" href="tukutuku.html" data-nav>Next Project — <strong>Tukutuku</strong></a>
+   <a class="ev-pill ev-next" href="tukutuku.html" data-nav>Next Project <span class="pd-dash" aria-hidden="true"></span> <strong>Tukutuku</strong></a>
   </div>
  </article>
 </main>
 <footer class="site-foot"><span>© 2026 &nbsp;·&nbsp; Sumaya Abrahams &nbsp;·&nbsp; Auckland, NZ</span></footer>
 <aside class="menu" id="menu" aria-hidden="true">
  <div class="mtop"><button class="mback" id="mclose" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button class="pill mdesigner"><i></i>Designer</button></div>
- <div class="mspace"></div><div class="mcontact"><div class="mrule"></div><p class="mlabel">GET IN TOUCH!</p><a class="mrow" href="#">Instagram</a><a class="mrow" href="#">Email</a><a class="mrow" href="#">Linkedin</a></div>
+ <div class="mspace"></div><div class="mcontact"><div class="mrule"></div><p class="mlabel">GET IN TOUCH!</p><a class="mrow" href="https://www.instagram.com/sumayaa.design/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="mrow" href="mailto:sumayaabrs.creates@gmail.com">Email</a><a class="mrow" href="https://www.linkedin.com/in/sumaya-abrahams-164385318/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
  <footer class="mfoot">© 2026 &nbsp;·&nbsp; Sumaya Abrahams &nbsp;·&nbsp; Auckland, NZ</footer>
 </aside>
 <script src="js/shared.js"></script>
@@ -101,6 +251,18 @@
   }
   scrollFrame=requestAnimationFrame(animate);
  });
+ /* water lily video: the triangle plays it from the start; clicking again pauses it */
+ var film=document.querySelector('.pd-video video'),play=document.querySelector('.pd-play');
+ if(film&&play){
+  var started=false;
+  var sync=function(){play.classList.toggle('is-playing',!film.paused);play.setAttribute('aria-label',(film.paused?'Play':'Pause')+' the water lily animation')};
+  play.addEventListener('click',function(){
+   if(!film.paused){film.pause();return}
+   if(!started){started=true;film.currentTime=0}
+   var p=film.play();if(p&&p.catch)p.catch(sync);
+  });
+  film.addEventListener('play',sync);film.addEventListener('pause',sync);
+ }
  function updateNav(){document.body.classList.toggle('case-scrolled',window.scrollY>32)}
  updateNav();window.addEventListener('scroll',updateNav,{passive:true});
  if(!('IntersectionObserver' in window)){items.forEach(function(item){item.classList.add('is-visible')});return}

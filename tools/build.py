@@ -13,11 +13,13 @@ def datauri(p):
 def inline(html):
     html=re.sub(r'<link rel="stylesheet" href="(css/[^"]+)">',lambda m:'<style>\n'+read(m.group(1))+'\n</style>',html)
     html=re.sub(r'<script src="(js/[^"]+)"></script>',lambda m:'<script>\n'+read(m.group(1))+'\n</script>',html)
-    for f in sorted(os.listdir(os.path.join(ROOT,'assets'))):
-        html=html.replace('assets/'+f,datauri('assets/'+f))
+    asset_refs=set(re.findall(r'''assets/[^"')]+''',html))
+    for asset in sorted(asset_refs):
+        if os.path.isfile(os.path.join(ROOT,asset)):
+            html=html.replace(asset,datauri(asset))
     return html
 pages={}
-for name in ('index','work','about','ponder','tukutuku','evanescent','sleepstate'):
+for name in ('index','work','about','ponder','tukutuku','evanescent'):
     pages[name]=inline(read(name+'.html'))
 blob=json.dumps(pages).replace('</','<\\/').replace('<!--','<\\!--')
 loader='''<!DOCTYPE html>

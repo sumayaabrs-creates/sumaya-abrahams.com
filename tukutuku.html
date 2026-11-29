@@ -9,70 +9,178 @@
 </head>
 <body>
 <nav>
- <div class="left"></div><button class="eye" id="eye" aria-label="Toggle light and dark mode"><svg class="open" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="shut" viewBox="0 0 24 24"><path d="M3 10c2.4 3.6 5.4 5.4 9 5.4s6.6-1.8 9-5.4M6 13.6l-1.8 2.6M12 15.4v3M18 13.6l1.8 2.6"/></svg></button>
+ <!-- STAR LOGO (top left square): logo-lightmode.png shows in light mode, logo-darkmode.png in dark mode. Swap the files in assets/ to change it; its size is set at .nav-logo in css/style.css. -->
+ <div class="left"><img class="nav-logo nav-logo-light" src="assets/logo-lightmode.png" alt="Sumaya Abrahams star logo"><img class="nav-logo nav-logo-dark" src="assets/logo-darkmode.png" alt=""></div><button class="eye" id="eye" aria-label="Toggle light and dark mode"><svg class="open" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="shut" viewBox="0 0 24 24"><path d="M3 10c2.4 3.6 5.4 5.4 9 5.4s6.6-1.8 9-5.4M6 13.6l-1.8 2.6M12 15.4v3M18 13.6l1.8 2.6"/></svg></button>
  <ul><li><a href="index.html" data-nav>Home</a></li><li><a class="on" href="work.html" data-nav>Work</a></li><li><a href="about.html" data-nav>About me</a></li></ul>
  <button class="pill designer"><i></i>Designer</button><div class="icons">
-  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
-  <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 6l10 8 10-8"/></svg>
-  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 7.5v.5M12 17v-6M12 13a3 3 0 0 1 6 0v4"/></svg>
+  <a class="social-link" href="https://www.instagram.com/sumayaa.design/" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
+  <a class="social-link" href="mailto:sumayaabrs.creates@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 6l10 8 10-8"/></svg></a>
+  <a class="social-link" href="https://www.linkedin.com/in/sumaya-abrahams-164385318/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 7.5v.5M12 17v-6M12 13a3 3 0 0 1 6 0v4"/></svg></a>
  </div><button class="burger" id="burger" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M6 7.5h12M6 12h12M6 16.5h12"/></svg></button>
 </nav>
 <main class="work evanescent-page" id="top">
- <article class="ev-case">
+ <article class="ev-case tuku-case">
   <header class="ev-title-row ev-reveal"><h1 class="ev-title">Tukutuku</h1></header>
   <div class="ev-overview-row ev-reveal">
    <dl class="ev-details">
     <div class="ev-meta-pills">
      <div><dt>Year</dt><dd>2026</dd></div>
-     <details class="ev-type-details">
-      <summary><span>Type</span><span class="ev-type-rule"></span><span>Add project type</span></summary>
-      <div class="ev-team-links"><div class="ev-team-links-inner"><span class="ev-team-prompt">Add team portfolio links here.</span></div></div>
-     </details>
+     <div class="ev-type-static"><span>Type</span><span class="ev-type-rule"></span><span>Group — Academic</span></div>
     </div>
-    <div class="ev-meta-list"><div><dt>Tools</dt><dd>Add project tools</dd></div><div><dt>Role</dt><dd>Add your role</dd></div></div>
+    <div class="ev-meta-list">
+     <div><dt>Tools</dt><dd>Figma<br>Procreate<br>Adobe Software</dd></div>
+     <div><dt>Role</dt><dd>Wayfinding<br>Spatial Design</dd></div>
+    </div>
    </dl>
-   <section class="ev-overview"><h2>Overview</h2><p>Add the project context, audience, and your role.</p></section>
+   <section class="ev-overview">
+    <h2>Overview</h2>
+    <p>Te Ara Tukutuku is an <strong>Auckland Urban Development Office</strong> project regenerating Wynyard Point, transforming a former petrochemical site into a public space. Tukutuku is a hands-on weaving workshop that invites visitors to create patterns on wooden tiles and contribute to a collective artwork, connecting people to the whenua and its evolving identity.</p>
+   </section>
   </div>
-  <div class="ev-gallery ev-reveal">
-   <figure class="ev-media"><!-- Add a Tukutuku project image or video here. --></figure>
-   <figure class="ev-media"><!-- Add a second Tukutuku project image or video here. --></figure>
+
+  <!-- Replace image files in assets/tukutuku/ to update this case study's visuals. -->
+  <figure class="ev-media tuku-hero ev-reveal">
+   <img src="assets/tukutuku/hero-2240.jpg" alt="Three colourful Te Ara Tukutuku weaving workshop flags">
+  </figure>
+  <div class="ev-gallery tuku-overview-gallery ev-reveal">
+   <figure class="ev-media"><img src="assets/tukutuku/kit-flatlay.jpg" alt="Tukutuku weaving kit with pattern guides, tiles, yarn, and a hook"></figure>
+   <figure class="ev-media"><img src="assets/tukutuku/workshop-photo-04.jpg" alt="Participants adding woven patterns to the workshop grid wall"></figure>
   </div>
-  <section class="ev-section ev-reveal ev-problem">
-   <h2>Problem</h2><div class="ev-section-content">
-    <h3>Brief</h3><p>Describe the challenge or opportunity this project addressed.</p>
-    <h3>Problem Statement</h3><p>Add the problem statement for the project.</p>
-    <h3>Research Question</h3><p class="ev-research-question">Add the research question that guided the project.</p>
-    <figure class="ev-media ev-problem-media"><!-- Add a problem-research image or video here. --></figure>
+
+  <section class="ev-section ev-reveal ev-problem tuku-problem">
+   <h2>Problem</h2>
+   <div class="ev-section-content">
+    <h3>Brief</h3>
+    <p>“How might digital media communicate the regeneration of Te Ara Tukutuku to help people maintain or increase their connection with this place: tāngata, whenua and moana?”</p>
+    <h3>The Challenge</h3>
+    <p>There is a lack of awareness and understanding of the site. To address this challenge, our approach is to use bold and engaging visuals that attract people to the space and encourage connection through weaving people together.</p>
    </div>
   </section>
-  <section class="ev-section ev-reveal">
-   <h2>Approach</h2><div class="ev-section-content">
-    <h3>Findings</h3><p>Add the key findings from research or discovery.</p>
-    <p>Add the design approach and key decisions.</p>
-    <figure class="ev-media ev-approach-media"><!-- Add an image or video showing the approach here. --></figure>
+
+  <section class="ev-section ev-reveal tuku-approach">
+   <h2>Approach</h2>
+   <div class="ev-section-content">
+    <h3>Field Review</h3>
+    <p>To better understand the problem, we visited the site itself.</p>
+   </div>
+   <div class="tuku-gallery tuku-field-gallery">
+    <figure class="ev-media"><img src="assets/tukutuku/site-visit-path.jpg" alt="Tukutuku paving pattern leading towards the Wynyard Point site"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/site-visit-hoarding.jpg" alt="Te Ara Tukutuku information panels and artwork on the site hoarding"></figure>
+   </div>
+   <div class="ev-section-content tuku-insight">
+    <p>Our insight was that the site's regeneration was not clearly or easily visible. There was a lot of text-heavy poster and infographic content.</p>
    </div>
   </section>
-  <section class="ev-section ev-reveal">
-   <h2>Process</h2><div class="ev-section-content">
-    <p>Add the research, ideas, and design decisions that shaped the work.</p>
-    <p>Describe how the work developed through iterations.</p>
-    <figure class="ev-media ev-process-media"><!-- Add a process image or video here. --></figure>
+
+  <section class="ev-section ev-reveal tuku-process">
+   <h2>Process</h2>
+   <div class="ev-section-content">
+    <p>Based on what we understood about the site and the brief, we pitched a digital garden, which I illustrated as a rough sketch. The client didn't align with the idea, so I followed up by pitching additional spatial concepts I illustrated.</p>
+    <figure class="ev-media tuku-process-image"><img src="assets/tukutuku/first-pitch.png" alt="Initial hand-drawn digital garden concept for the Tukutuku project"></figure>
+   </div>
+   <div class="tuku-gallery tuku-concept-gallery">
+    <figure class="ev-media"><img src="assets/tukutuku/untitled-artwork-12.png" alt="Illustrated Tukutuku workshop concept with a digital display"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/untitled-artwork-11.png" alt="Illustrated Tukutuku workshop concept with woven wall panels"></figure>
+   </div>
+   <p class="tuku-caption tuku-client-note">The client favoured this concept, so we ideated and developed it.</p>
+   <div class="ev-section-content tuku-visual-direction">
+    <figure class="ev-media tuku-process-image"><img src="assets/tukutuku/weaving-moodboard.jpg" alt="Moodboard exploring contemporary Tukutuku patterns, weaving, and visual references"></figure>
+    <p>We chose contemporary visuals and stayed clear of the expected green, blue, and white. Aaryan led the branding.</p>
+    <figure class="ev-media tuku-process-image"><img src="assets/tukutuku/pattern.png" alt="Pattern references from weaving and visual traditions around the world"></figure>
+    <p>Tukutuku is the name for the woven lattice panels found in wharenui, so we expanded on that idea. Auckland is culturally diverse, and research showed us that patterns often overlap across different cultures.</p>
    </div>
   </section>
-  <section class="ev-section ev-outcome ev-reveal">
-   <h2>Outcome</h2><figure class="ev-media ev-outcome-media"><!-- Add the final project image or video here. --></figure>
-   <p class="ev-outcome-copy">Add the final outcome and any impact or learnings you can share.</p>
+
+  <section class="ev-section ev-reveal tuku-wayfinding">
+   <h2>Wayfinding</h2>
+   <div class="ev-section-content">
+    <p>We wanted to create signage that tied into the project and guided people through the space. I illustrated these signs in Procreate.</p>
+   </div>
+   <div class="tuku-gallery tuku-wayfinding-gallery">
+    <figure class="ev-media"><img src="assets/tukutuku/wayfinding-1.png" alt="Early hand-drawn wayfinding sign concepts"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/wayfinding-2.png" alt="Tukutuku wayfinding sign concepts with woven panels"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/wayfinding-3.png" alt="Colour and pattern variations for the wayfinding signs"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/wayfinding-4.png" alt="Rendered Tukutuku wayfinding sign concepts"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/wayfinding-5.png" alt="Tall woven-pattern wayfinding sign concept"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/wayfinding-6.png" alt="Close-up concept for a Tukutuku interaction sign"></figure>
+   </div>
+   <p class="tuku-caption tuku-client-note">Unfortunately, they didn't fit the tone we were going for, so none were used.</p>
+  </section>
+
+  <section class="ev-section ev-reveal tuku-spatial">
+   <h2>Spatial Design</h2>
+   <div class="ev-section-content">
+    <p>I was in charge of the spatial design for our workshop. I found two possible locations and mocked up how the workshop and participants might look in each.</p>
+   </div>
+   <div class="tuku-gallery tuku-spatial-pair">
+    <figure class="ev-media"><img src="assets/tukutuku/basketball-court-option-1.png" alt="Basketball court location considered for the Tukutuku workshop"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/backsketball-mackup.png" alt="Mock-up of a Tukutuku workshop space with participants"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/silo-location.png" alt="Potential workshop spaces inside Silo 6"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/silo-mockup-option-2.png" alt="Alternative Silo 6 workshop layout mock-up"></figure>
+   </div>
+   <div class="ev-section-content tuku-spatial-copy">
+    <p>We landed on Silo 6 for the workshop location because it was close to Te Ara Tukutuku and a popular spot for events and gathering. I mapped the rooms to plan the flow of the experience—from first entering, through the workshop activity, and out of the space.</p>
+   </div>
+   <div class="tuku-gallery tuku-silo-gallery">
+    <figure class="ev-media"><img src="assets/tukutuku/silo.png" alt="Initial Silo 6 room layout plan"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/silo-ask.png" alt="Silo 6 layout concept with workshop activities"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/silo-oif.png" alt="Developed Silo 6 room layout and visitor flow"></figure>
+   </div>
+  </section>
+
+  <section class="ev-section ev-reveal tuku-workshop">
+   <h2>Weaving Workshop</h2>
+   <div class="tuku-workshop-lead">
+    <figure class="ev-media tuku-poster"><img src="assets/tukutuku/workshop-poster.jpg" alt="Poster inviting people to join the Tukutuku weaving workshop"></figure>
+    <div class="ev-section-content">
+     <p>We brought participants together for a weaving workshop on campus to test the experience and gather insights. As a team, we set up the space, tools, and materials. During the workshop, we took photographs and videos and conducted user interviews.</p>
+    </div>
+   </div>
+   <p class="tuku-caption tuku-gallery-caption">Tukutuku Workshop Equipment and Tools</p>
+   <div class="tuku-gallery tuku-workshop-gallery">
+    <figure class="ev-media"><img src="assets/tukutuku/IMG_2011.jpg" alt="Tukutuku workshop instruction posters displayed at Silo 6"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/IMG_2038.jpg" alt="Yarn, weaving hooks, and a Tukutuku knot guide"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/IMG_2041.jpg" alt="Wooden weaving tiles and printed pattern guides"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/IMG_2045.jpg" alt="Colourful yarn bundles prepared for the weaving workshop"></figure>
+   </div>
+   <p class="tuku-caption tuku-gallery-caption">Participants Weaving and Engaging</p>
+   <div class="tuku-gallery tuku-participant-gallery">
+    <figure class="ev-media"><img src="assets/tukutuku/workshop-photo-1.jpg" alt="Workshop participants practising weaving on wooden tiles"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/workshop-photo-2.jpg" alt="Participants working together during the weaving workshop"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/workshop-photo-04.jpg" alt="Participants adding their woven designs to a shared wall"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/workshop-photo-04.jpg" alt="Close-up of the collective Tukutuku wall made by participants"></figure>
+   </div>
+  </section>
+
+  <section class="ev-section ev-outcome ev-reveal tuku-outcome">
+   <h2>Outcome</h2>
+   <figure class="ev-media tuku-outcome-hero"><img src="assets/tukutuku/silo-mockup-outcome1.jpg" alt="Te Ara Tukutuku outcome poster installed at the Wynyard Point site"></figure>
+   <!-- MOTION POSTERS (past, present, future): they play by themselves on a loop, with no sound or buttons.
+        To swap one, change the file name in src to another MP4 in assets/tukutuku/. Keep "autoplay muted loop playsinline". -->
+   <div class="tuku-gallery tuku-outcome-videos">
+    <figure class="ev-media"><video autoplay muted loop playsinline preload="auto" aria-label="Silo past motion poster"><source src="assets/tukutuku/silo-past.mp4" type="video/mp4">Your browser does not support embedded video.</video></figure>
+    <figure class="ev-media"><video autoplay muted loop playsinline preload="auto" aria-label="Silo present motion poster"><source src="assets/tukutuku/silo-present.mp4" type="video/mp4">Your browser does not support embedded video.</video></figure>
+    <figure class="ev-media"><video autoplay muted loop playsinline preload="auto" aria-label="Silo future motion poster"><source src="assets/tukutuku/silo-future.mp4" type="video/mp4">Your browser does not support embedded video.</video></figure>
+   </div>
+   <div class="tuku-gallery tuku-outcome-gallery">
+    <figure class="ev-media"><img src="assets/tukutuku/outcome-1.2.png" alt="Illustrated Silo 6 spatial plan showing the Tukutuku workshop areas"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/outcome-3.png" alt="Tukutuku workshop installation, materials, and weaving outcomes"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/weaving-room-outcome4.jpg" alt="Visitors weaving together in the completed workshop room"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/grid-wall-room-outcome5.jpg" alt="Completed Tukutuku grid wall inside Silo 6"></figure>
+    <figure class="ev-media"><img src="assets/tukutuku/kit-flatlay.jpg" alt="Tukutuku pattern sheets, wooden tiles, yarn, and weaving tools"></figure>
+   </div>
+   <p class="tuku-outcome-copy">All illustrations and sketches were hand-drawn on an iPad. AI was used only for the Silo space mock-up images.</p>
   </section>
   <div class="ev-page-links ev-reveal">
    <a class="ev-pill" href="#top">Back to top</a>
-   <a class="ev-pill ev-next" href="sleepstate.html" data-nav>Next Project — <strong>Sleepstate</strong></a>
+   <a class="ev-pill ev-next" href="evanescent.html" data-nav>Next Project — <strong>Evanescent</strong></a>
   </div>
  </article>
 </main>
 <footer class="site-foot"><span>© 2026 &nbsp;·&nbsp; Sumaya Abrahams &nbsp;·&nbsp; Auckland, NZ</span></footer>
 <aside class="menu" id="menu" aria-hidden="true">
  <div class="mtop"><button class="mback" id="mclose" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button class="pill mdesigner"><i></i>Designer</button></div>
- <div class="mspace"></div><div class="mcontact"><div class="mrule"></div><p class="mlabel">GET IN TOUCH!</p><a class="mrow" href="#">Instagram</a><a class="mrow" href="#">Email</a><a class="mrow" href="#">Linkedin</a></div>
+ <div class="mspace"></div><div class="mcontact"><div class="mrule"></div><p class="mlabel">GET IN TOUCH!</p><a class="mrow" href="https://www.instagram.com/sumayaa.design/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="mrow" href="mailto:sumayaabrs.creates@gmail.com">Email</a><a class="mrow" href="https://www.linkedin.com/in/sumaya-abrahams-164385318/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
  <footer class="mfoot">© 2026 &nbsp;·&nbsp; Sumaya Abrahams &nbsp;·&nbsp; Auckland, NZ</footer>
 </aside>
 <script src="js/shared.js"></script>
